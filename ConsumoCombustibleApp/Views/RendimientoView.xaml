@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ConsumoCombustibleApp.ViewModels"
+             x:Class="ConsumoCombustibleApp.Views.RendimientoView"
+             x:DataType="vm:RendimientoViewModel"
+             Title="Consumo de Combustible">
+
+    <ScrollView Padding="24">
+        <VerticalStackLayout Spacing="16" MaximumWidthRequest="480">
+            <Label Text="Rendimiento de Combustible"
+                   FontSize="24"
+                   FontAttributes="Bold" />
+
+            <Label Text="Kilómetros recorridos (> 0)" />
+            <Entry Placeholder="Ej. 300"
+                   Keyboard="Numeric"
+                   Text="{Binding KilometrosTexto, Mode=TwoWay}" />
+
+            <Label Text="Litros consumidos (> 0)" />
+            <Entry Placeholder="Ej. 20"
+                   Keyboard="Numeric"
+                   Text="{Binding LitrosTexto, Mode=TwoWay}" />
+
+            <Button Text="Calcular rendimiento"
+                    Command="{Binding CalcularRendimientoCommand}" />
+
+            <Label Text="{Binding MensajeError}"
+                   TextColor="Red"
+                   IsVisible="{Binding TieneError}" />
+
+            <Border Padding="16" StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="8">
+                    <HorizontalStackLayout Spacing="6">
+                        <Label Text="Rendimiento:" FontAttributes="Bold" />
+                        <Label Text="{Binding RendimientoTexto}" />
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="6">
+                        <Label Text="Nivel:" FontAttributes="Bold" />
+                        <Label Text="{Binding NivelTexto}" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
